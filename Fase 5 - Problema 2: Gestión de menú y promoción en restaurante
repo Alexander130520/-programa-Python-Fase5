@@ -1,0 +1,45 @@
+# ----------------------------------------------------------------
+# Nombre del estudiante: Diego Alexander Hernandez Motta
+# Grupo: 213022_785
+# Programa: Ingenieria Electronica
+# Codigo fuente: Autoria propia
+# ----------------------------------------------------------------
+
+# Solución Fase 5 - Problema 2: Gestión de menú y promoción en restaurante
+
+def calcular_precio_final(precio_base, categoria, categoria_objetivo, umbral_precio, descuento):
+    """calcular el precio final aplicando descuento solo si cumple categoria y umbral de precio"""
+    if categoria == categoria_objetivo and precio_base > umbral_precio:
+        precio_final = precio_base * (1 - descuento)
+    else:
+        precio_final = precio_base
+    return precio_final
+
+def mostrar_menu_con_promocion(menu, categoria_objetivo, umbral_precio, descuento):
+    """recorre la matriz de menu y muestra el precio base y el precio final de cada producto."""
+    print("Menú con precios y promociones:")
+    for fila in menu:
+        nombre_producto = fila[0]
+        precio_base = fila[1]
+        categoria = fila[2]
+        precio_final = calcular_precio_final(precio_base, categoria, categoria_objetivo, umbral_precio, descuento)
+        print(f"Producto: {nombre_producto}, Precio Base: ${precio_base:.2f}, Precio Final: ${precio_final:.2f}")
+
+def main():
+    # Matriz: [Nombre del producto, Categoría, Precio base] (6 productos, distintas categorías)
+    menu = [
+        ["Hamburguesa", 5000, "Comida"],
+        ["Pizza", 6000, "Comida"],
+        ["Ensalada", 8000, "Comida"],
+        ["Coca-Cola", 2500, "Bebida"],
+        ["Agua", 1500, "Bebida"],
+        ["Café", 3000, "Bebida"]
+    ]
+    categoria_objetivo = "Comida"
+    umbral_precio = 2000
+    descuento = 0.15  # 15% de descuento
+    mostrar_menu_con_promocion(menu, categoria_objetivo, umbral_precio, descuento)
+
+if __name__ == "__main__":
+    main()
+    
